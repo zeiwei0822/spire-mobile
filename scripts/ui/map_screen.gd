@@ -4,6 +4,9 @@ const NODE_COL := {"battle": Color(0.22, 0.24, 0.34), "elite": Color(0.5, 0.3, 0
 	"rest": Color(0.15, 0.4, 0.25), "shop": Color(0.45, 0.38, 0.1), "event": Color(0.3, 0.2, 0.45)}
 
 func _ready() -> void:
+	if Game.needs_hex() and not Game.run_over:
+		Game.go.call_deferred("hextech_screen")
+		return
 	Game.save_run()
 	var p := UI.page(self, "選擇道路", "map")
 	var info := HBoxContainer.new()

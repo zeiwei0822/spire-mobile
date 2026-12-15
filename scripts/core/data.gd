@@ -10,6 +10,7 @@ var enemies: Dictionary = {}
 var relics: Dictionary = {}
 var potions: Dictionary = {}
 var events: Dictionary = {}
+var hextech: Dictionary = {}   # {player: {id: def}, enemy: {id: def}}
 
 func _ready() -> void:
 	cards = _load_json("res://data/cards.json")
@@ -17,6 +18,7 @@ func _ready() -> void:
 	relics = _load_json("res://data/relics.json")
 	potions = _load_json("res://data/potions.json")
 	events = _load_json("res://data/events.json")
+	hextech = _load_json("res://data/hextech.json")
 	_make_upgrades()
 
 func _load_json(path: String) -> Dictionary:

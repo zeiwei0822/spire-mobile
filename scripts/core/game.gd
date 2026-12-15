@@ -35,6 +35,14 @@ var won: bool = false
 var ascension: int = 0  # 0..10: 1 enemies +10% hp, 2 enemies +1 dmg, 3 elites and bosses +30% hp, 4 start with 70 hp, 5 less gold
 var event_id: String = ""
 var persist: bool = true
+# --- hextech mode: each act the player picks 1 of 3 hextechs, enemies of that act get 2 of the same tier ---
+const HEX_TIERS := ["silver", "gold", "prismatic"]
+const HEX_TIER_NAMES := {"silver": "銀", "gold": "金", "prismatic": "稜彩"}
+var hex_mode: bool = true
+var hextechs: Array[String] = []
+var enemy_hex: Array[String] = []
+var hex_act: int = -1          # act whose hextech choice is done
+var hex_offer: Dictionary = {}  # {tier, options, rerolls}
 var save_path: String = "user://save.json"
 var meta_path: String = "user://meta.json"
 
@@ -63,6 +71,10 @@ func new_run(seed_value: int = 0) -> void:
 	reward = {}
 	shop = {}
 	event_id = ""
+	hextechs = []
+	enemy_hex = []
+	hex_act = -1
+	hex_offer = {}
 	make_choices()
 
 func _to_strs(a: Array) -> Array[String]:
@@ -209,8 +221,79 @@ func choose_node(i: int) -> String:
 			event_id = str(_pick(Data.events.keys()))
 	return current.type
 
+## Hextech choice pending for the current act?
+func needs_hex() -> bool:
+	return hex_mode and hex_act != act()
+
+func _hex_tier() -> String:
+	var r := rng.randf()
+	var w: Array = [[0.6, 0.3, 0.1], [0.45, 0.4, 0.15], [0.3, 0.45, 0.25]][clampi(act(), 0, 2)]
+	if r < w[0]:
+		return "silver"
+	return "gold" if r < w[0] + w[1] else "prismatic"
+
+func _hex_pool(side: String, tier: String, exclude: Array) -> Array:
+	var out: Array = []
+	for id in Data.hextech[side]:
+		if Data.hextech[side][id].tier == tier and not exclude.has(id):
+			out.append(id)
+	return out
+
+## Roll (or reroll) the 3 player options; the tier is kept on reroll.
+func roll_hex(reroll: bool = false) -> void:
+	if reroll:
+		if hex_offer.is_empty() or int(hex_offer.rerolls) <= 0:
+			return
+		hex_offer.rerolls = int(hex_offer.rerolls) - 1
+		hex_offer.options = _pick_many(_hex_pool("player", hex_offer.tier, hextechs), 3)
+		return
+	var tier := _hex_tier()
+	hex_offer = {"tier": tier, "options": _pick_many(_hex_pool("player", tier, hextechs), 3), "rerolls": 1, "act": act()}
+	enemy_hex = _to_strs(_pick_many(_hex_pool("enemy", tier, []), 2))
+
+func hex_def(id: String) -> Dictionary:
+	if Data.hextech.player.has(id):
+		return Data.hextech.player[id]
+	return Data.hextech.enemy.get(id, {})
+
+## Take option i: one-off effects (max hp, gold, upgrades, relic, potions) apply now.
+func choose_hex(i: int) -> Array[String]:
+	var lines: Array[String] = []
+	var id := str(hex_offer.options[i])
+	hextechs.append(id)
+	var fx: Dictionary = Data.hextech.player[id].fx
+	if fx.has("max_hp"):
+		max_hp += int(fx.max_hp)
+		hp += int(fx.max_hp)
+	if fx.has("gold"):
+		gold += int(fx.gold)
+	if fx.has("upgrade"):
+		_upgrade_random(int(fx.upgrade))
+	if fx.has("relic"):
+		var r := random_relic()
+		if r != "":
+			add_relic(r)
+			lines.append("獲得遺物：%s" % Data.relics[r].name)
+	if fx.has("potions"):
+		for k in int(fx.potions):
+			if potions.size() < max_potions():
+				potions.append(str(_pick(Data.potions.keys())))
+	hex_act = act()
+	hex_offer = {}
+	save_run()
+	return lines
+
+## Sum of a numeric hextech field over the player's hextechs.
+func hex_sum(key: String) -> int:
+	var n := 0
+	for id in hextechs:
+		n += int(Data.hextech.player[id].fx.get(key, 0))
+	return n
+
 func build_battle() -> Battle:
 	var b := Battle.new()
+	b.hex = hextechs.duplicate()
+	b.enemy_hex = enemy_hex.duplicate()
 	b.setup(deck, _to_strs(current.enemies), 0, hp, max_hp, relics, potions)
 	if ascension >= 1:
 		for i in b.enemies.size():
@@ -234,6 +317,7 @@ func end_battle(b: Battle) -> void:
 		return
 	if relics.has("burning_blood"):
 		hp = mini(max_hp, hp + 6)
+	hp = mini(max_hp, hp + hex_sum("heal_after"))
 	if relics.has("meat_on_bones") and hp <= max_hp / 2:
 		hp = mini(max_hp, hp + 12)
 	if current.type == "boss":
@@ -453,7 +537,7 @@ func has_save() -> bool:
 func save_run() -> void:
 	if not persist or run_over:
 		return
-	var d := {"v": 1, "deck": deck, "relics": relics, "potions": potions, "hp": hp, "max_hp": max_hp, "gold": gold, "floor": floor_idx, "asc": ascension, "choices": choices, "act_map": act_map, "map_act": map_act, "map_idx": map_idx, "map_path": map_path}
+	var d := {"v": 1, "deck": deck, "relics": relics, "potions": potions, "hp": hp, "max_hp": max_hp, "gold": gold, "floor": floor_idx, "asc": ascension, "choices": choices, "act_map": act_map, "map_act": map_act, "map_idx": map_idx, "map_path": map_path, "hex_mode": hex_mode, "hex": hextechs, "enemy_hex": enemy_hex, "hex_act": hex_act, "hex_offer": hex_offer}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(d))
@@ -482,6 +566,13 @@ func load_save() -> bool:
 	map_act = int(d.get("map_act", -1))
 	map_idx = int(d.get("map_idx", -1))
 	map_path = d.get("map_path", [])
+	hex_mode = bool(d.get("hex_mode", false))
+	hextechs = _to_strs(d.get("hex", []))
+	enemy_hex = _to_strs(d.get("enemy_hex", []))
+	hex_act = int(d.get("hex_act", -1 if hex_mode else 99))
+	hex_offer = d.get("hex_offer", {})
+	if not hex_mode:
+		hex_act = 99
 	if act_map.size() != ACT_LEN or map_act != act():
 		act_map = []
 		map_act = -1

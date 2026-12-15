@@ -36,7 +36,22 @@ func _ready() -> void:
 	left.add_child(UI.button("開始新的一局", func():
 		Game.new_run()
 		Game.go("map_screen"), 78, Color(0.45, 0.15, 0.15) if Game.has_save() else UI.COL_GOLD))
+	Game.hex_mode = bool(m.get("hex_mode", true))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	left.add_child(row)
+	var hexb := UI.button("", func(): pass, 56, Color(0.35, 0.22, 0.5))
+	hexb.size_flags_horizontal = SIZE_EXPAND_FILL
+	hexb.text = "海克斯模式：%s" % ("開" if Game.hex_mode else "關")
+	hexb.pressed.connect(func():
+		Game.hex_mode = not Game.hex_mode
+		var d := Game.load_meta()
+		d.hex_mode = Game.hex_mode
+		Game.save_meta(d)
+		hexb.text = "海克斯模式：%s" % ("開" if Game.hex_mode else "關"))
+	row.add_child(hexb)
 	var snd := UI.button("", func(): pass, 56)
+	snd.size_flags_horizontal = SIZE_EXPAND_FILL
 	snd.text = _snd_text()
 	snd.pressed.connect(func():
 		Sfx.set_muted(not Sfx.muted)
@@ -44,7 +59,7 @@ func _ready() -> void:
 		d.muted = Sfx.muted
 		Game.save_meta(d)
 		snd.text = _snd_text())
-	left.add_child(snd)
+	row.add_child(snd)
 	for kind in ["sfx", "music"]:
 		left.add_child(_volume_row(kind))
 	body.add_child(Control.new())

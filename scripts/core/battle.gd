@@ -18,6 +18,8 @@ var enemies: Array[Combatant] = []
 var enemy_ids: Array[String] = []
 var enemy_move_idx: Array[int] = []
 var relics: Array[String] = []
+var hex: Array[String] = []        # player hextechs (set before setup)
+var enemy_hex: Array[String] = []  # enemy hextechs for this act
 var potions: Array[String] = []
 var draw_pile: Array[String] = []
 var hand: Array[String] = []
@@ -52,6 +54,11 @@ func setup(deck: Array[String], p_enemy_ids: Array[String], seed_value: int = 0,
 		player.add_status("dexterity", 1)
 	if relics.has("blood_vial"):
 		player.hp = mini(player.max_hp, player.hp + 2)
+	for st in _hx_list("start"):
+		player.add_status(st.status, int(st.amount))
+	if _hx("start_block") > 0:
+		player.gain_block(_hx("start_block"))
+	enemy_dmg_bonus += _ehx("dmg_bonus")
 	draw_pile = deck.duplicate()
 	_shuffle(draw_pile)
 	var innate: Array[String] = []
@@ -71,7 +78,36 @@ func setup(deck: Array[String], p_enemy_ids: Array[String], seed_value: int = 0,
 			enemies[-1].add_status(st.status, int(st.amount))
 		if relics.has("bag_of_marbles"):
 			enemies[-1].add_status("vulnerable", 1)
+		if _ehx("hp_pct") > 0:
+			enemies[-1].max_hp = int(ceil(enemies[-1].max_hp * (1.0 + _ehx("hp_pct") / 100.0)))
+			enemies[-1].hp = enemies[-1].max_hp
+		for eid in enemy_hex:
+			for st in Data.hextech.enemy[eid].fx.get("start", []):
+				enemies[-1].add_status(st.status, int(st.amount))
+		if _ehx("start_block") > 0:
+			enemies[-1].gain_block(_ehx("start_block"))
+		for st in _hx_list("enemy_start"):
+			enemies[-1].add_status(st.status, int(st.amount))
 	start_player_turn()
+
+## Sum of a numeric field over the player's / enemies' hextechs.
+func _hx(key: String) -> int:
+	var n := 0
+	for id in hex:
+		n += int(Data.hextech.player[id].fx.get(key, 0))
+	return n
+
+func _ehx(key: String) -> int:
+	var n := 0
+	for id in enemy_hex:
+		n += int(Data.hextech.enemy[id].fx.get(key, 0))
+	return n
+
+func _hx_list(key: String) -> Array:
+	var out: Array = []
+	for id in hex:
+		out.append_array(Data.hextech.player[id].fx.get(key, []))
+	return out
 
 func _shuffle(a: Array) -> void:
 	for i in range(a.size() - 1, 0, -1):
@@ -99,13 +135,26 @@ func start_player_turn() -> void:
 		_check_end()
 		state_changed.emit()
 		return
-	energy = MAX_ENERGY + player.stacks("berserk")
+	energy = MAX_ENERGY + player.stacks("berserk") + _hx("turn_energy")
+	var ee := _hx("energy_every")
+	if ee > 0 and turn % ee == 0:
+		energy += 1
+	if _hx("turn_heal") > 0:
+		player.hp = mini(player.max_hp, player.hp + _hx("turn_heal"))
+	if _hx("turn_dmg_all") > 0:
+		for en in _alive_enemies():
+			en.take_damage(_hx("turn_dmg_all"))
+		if _check_end():
+			state_changed.emit()
+			return
 	if relics.has("happy_flower") and turn % 3 == 0:
 		energy += 1
 	if relics.has("horn_cleat") and turn == 2:
 		player.gain_block(14)
-	var n := HAND_SIZE
+	var n := HAND_SIZE + _hx("turn_draw")
 	if turn == 1:
+		energy += _hx("t1_energy")
+		n += _hx("t1_draw")
 		if relics.has("lantern"):
 			energy += 1
 		if relics.has("anchor"):
@@ -183,6 +232,11 @@ func play_card(hand_idx: int, target_idx: int = -1) -> bool:
 			energy += 1
 	if relics.has("ink_bottle") and cards_played % 10 == 0:
 		draw(1)
+	if def.type == "attack" and _hx("attack_dmg_all") > 0:
+		for en in _alive_enemies():
+			en.take_damage(_hx("attack_dmg_all"))
+	if def.type == "skill" and _hx("skill_block") > 0:
+		player.gain_block(_hx("skill_block"))
 	if def.type == "attack" and player.stacks("rage") > 0:
 		player.gain_block(player.stacks("rage"))
 	if def.type == "power":
@@ -409,6 +463,10 @@ func end_player_turn() -> void:
 				return
 			continue
 		_enemy_act(i)
+		if enemies[i].stacks("metallicize") > 0:
+			enemies[i].gain_block(enemies[i].stacks("metallicize"))
+		if _ehx("turn_heal") > 0 and not enemies[i].is_dead():
+			enemies[i].hp = mini(enemies[i].max_hp, enemies[i].hp + _ehx("turn_heal"))
 		enemies[i].end_turn()
 		if _check_end():
 			state_changed.emit()

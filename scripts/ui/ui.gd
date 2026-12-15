@@ -166,8 +166,32 @@ static func relic_row() -> Control:
 	for p in Game.potions:
 		var t := icon(p, 56)
 		row.add_child(t)
+	for h in Game.hextechs:
+		row.add_child(hex_badge(h, 56, func(): info.text = "海克斯・%s：%s" % [Data.hextech.player[h].name, Data.hextech.player[h].desc]))
 	v.add_child(info)
 	return v
+
+const HEX_COL := {"silver": Color(0.78, 0.82, 0.9), "gold": Color(1.0, 0.78, 0.3), "prismatic": Color(0.85, 0.55, 1.0)}
+
+## Round badge for a hextech (player or enemy): tier-coloured ring around its icon.
+static func hex_badge(id: String, size: int, on_press: Callable) -> Button:
+	var d: Dictionary = Data.hextech.player.get(id, Data.hextech.enemy.get(id, {}))
+	var col: Color = HEX_COL.get(d.get("tier", "silver"), Color.WHITE)
+	var b := Button.new()
+	b.icon = Art.icon(str(d.get("icon", "coin")))
+	b.expand_icon = true
+	b.custom_minimum_size = Vector2(size, size)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = col.darkened(0.7)
+		sb.border_color = col
+		sb.set_border_width_all(3)
+		sb.set_corner_radius_all(size)
+		sb.set_content_margin_all(size * 0.14)
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(on_press)
+	return b
 
 static func card_label(id: String) -> String:
 	var d: Dictionary = Data.cards[id]

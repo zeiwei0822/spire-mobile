@@ -18,6 +18,11 @@ func _ready() -> void:
 	Game.gold = 180
 	Game.potions = ["fire_potion", "block_potion"] as Array[String]
 	Game.add_relic("vajra")
+	Game.hex_mode = true
+	Game.go("hextech_screen")
+	await _wait()
+	await _shot("02b_hextech")
+	Game.choose_hex(0)
 	Game.make_choices()
 	Game.choices = [{"type": "battle", "enemies": ["jaw_worm", "louse"]}, {"type": "elite", "enemies": ["gremlin_nob"]}, {"type": "shop"}]
 	Game.go("map_screen")

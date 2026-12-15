@@ -173,6 +173,16 @@ func _build_layout() -> void:
 		b.custom_minimum_size = Vector2(38, 38)
 		b.pressed.connect(func(): info_label.text = "%s：%s" % [Data.relics[r].name, Data.relics[r].desc])
 		relic_box.add_child(b)
+	for h in Game.hextechs:
+		relic_box.add_child(UI.hex_badge(h, 36, func(): info_label.text = "海克斯・%s：%s" % [Data.hextech.player[h].name, Data.hextech.player[h].desc]))
+	if not Game.enemy_hex.is_empty():
+		var sep := UI.label("  敵：", 16, false)
+		sep.autowrap_mode = TextServer.AUTOWRAP_OFF
+		UI.outline(sep, 4)
+		sep.add_theme_color_override("font_color", Color(1, 0.6, 0.55))
+		relic_box.add_child(sep)
+		for h in Game.enemy_hex:
+			relic_box.add_child(UI.hex_badge(h, 36, func(): info_label.text = "敵方海克斯・%s：%s" % [Data.hextech.enemy[h].name, Data.hextech.enemy[h].desc]))
 
 	# --- the fighters stand on the ground line ---
 	var left := VBoxContainer.new()

@@ -2,6 +2,56 @@ extends Node
 ## Headless tests: godot --headless res://tests_battle.tscn
 ## 1) single-fight smoke test  2) bot plays many full runs through Game  3) every UI screen builds.
 
+func _hextech() -> void:
+	const KNOWN := ["start", "start_block", "t1_draw", "t1_energy", "max_hp", "gold", "heal_after", "enemy_start", "upgrade", "potions",
+		"energy_every", "attack_dmg_all", "skill_block", "turn_draw", "turn_heal", "relic", "turn_dmg_all", "turn_energy", "hp_pct", "dmg_bonus"]
+	for side in ["player", "enemy"]:
+		for id in Data.hextech[side]:
+			var d: Dictionary = Data.hextech[side][id]
+			assert(d.tier in Game.HEX_TIERS, "tier " + id)
+			assert(FileAccess.file_exists("res://assets/art/icons/%s.svg" % d.icon), "hex icon " + id)
+			for k in d.fx:
+				assert(k in KNOWN, "unknown hex fx %s in %s" % [k, id])
+	Game.hex_mode = true
+	Game.new_run(4242)
+	assert(Game.needs_hex(), "hex pending at act start")
+	Game.roll_hex()
+	var tier: String = Game.hex_offer.tier
+	assert(Game.hex_offer.options.size() == 3 and Game.enemy_hex.size() == 2)
+	for o in Game.hex_offer.options:
+		assert(Data.hextech.player[o].tier == tier)
+	for o in Game.enemy_hex:
+		assert(Data.hextech.enemy[o].tier == tier)
+	Game.roll_hex(true)
+	assert(int(Game.hex_offer.rerolls) == 0 and Game.hex_offer.options.size() == 3, "reroll")
+	Game.choose_hex(0)
+	assert(Game.hextechs.size() == 1 and not Game.needs_hex(), "hex chosen")
+	# effects
+	Game.hextechs = ["infinite_power", "storm", "sturdy"] as Array[String]
+	Game.enemy_hex = ["undying", "bramble_e"] as Array[String]
+	Game.current = {"type": "battle", "enemies": ["jaw_worm"]}
+	var b := Game.build_battle()
+	assert(b.energy == 4, "infinite power energy %d" % b.energy)
+	assert(b.enemies[0].stacks("thorns") == 3, "enemy thorns")
+	assert(b.enemies[0].max_hp >= 60 and b.enemies[0].hp == b.enemies[0].max_hp - 7, "undying hp + storm %d/%d" % [b.enemies[0].hp, b.enemies[0].max_hp])
+	Game.hextechs = ["echo_strike", "tactician", "quick_start"] as Array[String]
+	Game.enemy_hex = ["keen"] as Array[String]
+	var b2 := Game.build_battle()
+	assert(b2.hand.size() == 7 and b2.enemy_dmg_bonus == 2, "t1 draw + keen")
+	b2.hand = ["strike", "defend"] as Array[String]
+	var h0 := b2.enemies[0].hp
+	b2.play_card(0, 0)
+	assert(b2.enemies[0].hp == h0 - 8, "echo strike")
+	b2.play_card(0, -1)
+	assert(b2.player.block == 7, "tactician")
+	var mh := Game.max_hp
+	Game.hex_offer = {"tier": "silver", "options": ["sturdy"], "rerolls": 0, "act": 0}
+	Game.choose_hex(0)
+	assert(Game.max_hp == mh + 12, "sturdy max hp")
+	Game.hextechs = [] as Array[String]
+	Game.enemy_hex = [] as Array[String]
+	Game.hex_mode = false
+
 func _ready() -> void:
 	Game.persist = false
 	_smoke()
@@ -9,6 +59,7 @@ func _ready() -> void:
 	_upgrades()
 	_potions()
 	_events()
+	_hextech()
 	_bot_runs(40)
 	_save_load()
 	await _ui_screens()
@@ -551,9 +602,19 @@ func _ui_screens() -> void:
 	add_child(main)
 	await get_tree().process_frame
 	Game.new_run(7)
-	for screen in ["title_screen", "map_screen"]:
-		Game.go(screen)
-		await get_tree().process_frame
+	Game.go("title_screen")
+	await get_tree().process_frame
+	Game.hex_mode = true
+	Game.hex_act = -1
+	Game.go("map_screen")   # redirects to the hextech choice
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert(main.current.get_script().resource_path.ends_with("hextech_screen.gd"), "map redirects to hextech")
+	main.current._reroll()
+	Game.choose_hex(0)
+	Game.hex_mode = false
+	Game.go("map_screen")
+	await get_tree().process_frame
 	# battle: click through real buttons
 	Game.choices = [{"type": "battle", "enemies": ["louse"]}]
 	Game.choose_node(0)

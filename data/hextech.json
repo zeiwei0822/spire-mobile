@@ -1,0 +1,619 @@
+{
+ "player": {
+  "iron_opening": {
+   "id": "iron_opening",
+   "tier": "silver",
+   "name": "鐵壁開局",
+   "icon": "status_metallicize",
+   "desc": "每場戰鬥開始時獲得 8 點格擋。",
+   "fx": {
+    "start_block": 8
+   }
+  },
+  "battle_spirit": {
+   "id": "battle_spirit",
+   "tier": "silver",
+   "name": "戰意",
+   "icon": "status_strength",
+   "desc": "每場戰鬥開始時獲得 1 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "strength",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  "light_step": {
+   "id": "light_step",
+   "tier": "silver",
+   "name": "輕盈步伐",
+   "icon": "status_dexterity",
+   "desc": "每場戰鬥開始時獲得 1 點敏捷。",
+   "fx": {
+    "start": [
+     {
+      "status": "dexterity",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  "quick_start": {
+   "id": "quick_start",
+   "tier": "silver",
+   "name": "搶先一步",
+   "icon": "deck",
+   "desc": "每場戰鬥第一回合多抽 2 張牌。",
+   "fx": {
+    "t1_draw": 2
+   }
+  },
+  "spare_cell": {
+   "id": "spare_cell",
+   "tier": "silver",
+   "name": "備用電池",
+   "icon": "energy_potion",
+   "desc": "每場戰鬥第一回合多 1 點能量。",
+   "fx": {
+    "t1_energy": 1
+   }
+  },
+  "bramble_coat": {
+   "id": "bramble_coat",
+   "tier": "silver",
+   "name": "荊棘外衣",
+   "icon": "status_thorns",
+   "desc": "每場戰鬥開始時獲得 2 層荊棘。",
+   "fx": {
+    "start": [
+     {
+      "status": "thorns",
+      "amount": 2
+     }
+    ]
+   }
+  },
+  "sturdy": {
+   "id": "sturdy",
+   "tier": "silver",
+   "name": "結實體魄",
+   "icon": "heart",
+   "desc": "最大生命 +12。",
+   "fx": {
+    "max_hp": 12
+   }
+  },
+  "windfall": {
+   "id": "windfall",
+   "tier": "silver",
+   "name": "意外之財",
+   "icon": "coin",
+   "desc": "立即獲得 120 金幣。",
+   "fx": {
+    "gold": 120
+   }
+  },
+  "field_dressing": {
+   "id": "field_dressing",
+   "tier": "silver",
+   "name": "戰地包紮",
+   "icon": "health_potion",
+   "desc": "每場戰鬥勝利後回復 4 點生命。",
+   "fx": {
+    "heal_after": 4
+   }
+  },
+  "expose": {
+   "id": "expose",
+   "tier": "silver",
+   "name": "揭露破綻",
+   "icon": "status_vulnerable",
+   "desc": "戰鬥開始時所有敵人獲得 1 層易傷。",
+   "fx": {
+    "enemy_start": [
+     {
+      "status": "vulnerable",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  "whetstone_hex": {
+   "id": "whetstone_hex",
+   "tier": "silver",
+   "name": "磨刀石",
+   "icon": "whetstone",
+   "desc": "立即隨機升級牌組中 2 張牌。",
+   "fx": {
+    "upgrade": 2
+   }
+  },
+  "potion_pouch": {
+   "id": "potion_pouch",
+   "tier": "silver",
+   "name": "藥水腰包",
+   "icon": "potion_belt",
+   "desc": "立即獲得 2 瓶隨機藥水。",
+   "fx": {
+    "potions": 2
+   }
+  },
+  "surge": {
+   "id": "surge",
+   "tier": "gold",
+   "name": "能量湧動",
+   "icon": "energy_potion",
+   "desc": "每 2 回合多獲得 1 點能量。",
+   "fx": {
+    "energy_every": 2
+   }
+  },
+  "echo_strike": {
+   "id": "echo_strike",
+   "tier": "gold",
+   "name": "連擊回響",
+   "icon": "intent_attack",
+   "desc": "每打出一張攻擊牌，對所有敵人造成 2 點傷害。",
+   "fx": {
+    "attack_dmg_all": 2
+   }
+  },
+  "tactician": {
+   "id": "tactician",
+   "tier": "gold",
+   "name": "戰術大師",
+   "icon": "intent_block",
+   "desc": "每打出一張技能牌，獲得 2 點格擋。",
+   "fx": {
+    "skill_block": 2
+   }
+  },
+  "steel_heart": {
+   "id": "steel_heart",
+   "tier": "gold",
+   "name": "鋼鐵之心",
+   "icon": "status_metallicize",
+   "desc": "每場戰鬥開始時獲得 3 層金屬化。",
+   "fx": {
+    "start": [
+     {
+      "status": "metallicize",
+      "amount": 3
+     }
+    ]
+   }
+  },
+  "might": {
+   "id": "might",
+   "tier": "gold",
+   "name": "蠻力",
+   "icon": "strength_potion",
+   "desc": "每場戰鬥開始時獲得 2 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "strength",
+      "amount": 2
+     }
+    ]
+   }
+  },
+  "insight": {
+   "id": "insight",
+   "tier": "gold",
+   "name": "洞察",
+   "icon": "bag_of_prep",
+   "desc": "每回合多抽 1 張牌。",
+   "fx": {
+    "turn_draw": 1
+   }
+  },
+  "mending": {
+   "id": "mending",
+   "tier": "gold",
+   "name": "癒合",
+   "icon": "pear",
+   "desc": "每回合開始時回復 1 點生命。",
+   "fx": {
+    "turn_heal": 1
+   }
+  },
+  "treasure_hunter": {
+   "id": "treasure_hunter",
+   "tier": "gold",
+   "name": "尋寶者",
+   "icon": "old_coin",
+   "desc": "立即獲得 1 個隨機遺物與 50 金幣。",
+   "fx": {
+    "relic": 1,
+    "gold": 50
+   }
+  },
+  "hex_of_weakness": {
+   "id": "hex_of_weakness",
+   "tier": "gold",
+   "name": "衰弱詛咒",
+   "icon": "status_weak",
+   "desc": "戰鬥開始時所有敵人獲得 2 層虛弱。",
+   "fx": {
+    "enemy_start": [
+     {
+      "status": "weak",
+      "amount": 2
+     }
+    ]
+   }
+  },
+  "thunder": {
+   "id": "thunder",
+   "tier": "gold",
+   "name": "雷鳴",
+   "icon": "explosive_potion",
+   "desc": "每回合開始時對所有敵人造成 3 點傷害。",
+   "fx": {
+    "turn_dmg_all": 3
+   }
+  },
+  "titan": {
+   "id": "titan",
+   "tier": "gold",
+   "name": "泰坦血脈",
+   "icon": "strawberry",
+   "desc": "最大生命 +25。",
+   "fx": {
+    "max_hp": 25
+   }
+  },
+  "forge_master": {
+   "id": "forge_master",
+   "tier": "gold",
+   "name": "鍛造大師",
+   "icon": "whetstone",
+   "desc": "立即隨機升級牌組中 5 張牌。",
+   "fx": {
+    "upgrade": 5
+   }
+  },
+  "infinite_power": {
+   "id": "infinite_power",
+   "tier": "prismatic",
+   "name": "無盡能量",
+   "icon": "lantern",
+   "desc": "每回合多獲得 1 點能量。",
+   "fx": {
+    "turn_energy": 1
+   }
+  },
+  "godlike": {
+   "id": "godlike",
+   "tier": "prismatic",
+   "name": "神之力",
+   "icon": "status_strength",
+   "desc": "每場戰鬥開始時獲得 4 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "strength",
+      "amount": 4
+     }
+    ]
+   }
+  },
+  "fortress_will": {
+   "id": "fortress_will",
+   "tier": "prismatic",
+   "name": "堡壘意志",
+   "icon": "status_barricade",
+   "desc": "格擋不會在回合開始時消失；每場戰鬥開始時獲得 10 點格擋。",
+   "fx": {
+    "start": [
+     {
+      "status": "barricade",
+      "amount": 1
+     }
+    ],
+    "start_block": 10
+   }
+  },
+  "second_life": {
+   "id": "second_life",
+   "tier": "prismatic",
+   "name": "第二人生",
+   "icon": "meat_on_bones",
+   "desc": "最大生命 +40，每場戰鬥勝利後回復 8 點生命。",
+   "fx": {
+    "max_hp": 40,
+    "heal_after": 8
+   }
+  },
+  "storm": {
+   "id": "storm",
+   "tier": "prismatic",
+   "name": "雷暴",
+   "icon": "fire_potion",
+   "desc": "每回合開始時對所有敵人造成 7 點傷害。",
+   "fx": {
+    "turn_dmg_all": 7
+   }
+  },
+  "perfect_forge": {
+   "id": "perfect_forge",
+   "tier": "prismatic",
+   "name": "完美鍛造",
+   "icon": "whetstone",
+   "desc": "立即升級牌組中所有牌。",
+   "fx": {
+    "upgrade": 999
+   }
+  },
+  "war_machine": {
+   "id": "war_machine",
+   "tier": "prismatic",
+   "name": "戰爭機器",
+   "icon": "nunchaku",
+   "desc": "每打出一張攻擊牌，對所有敵人造成 4 點傷害。",
+   "fx": {
+    "attack_dmg_all": 4
+   }
+  },
+  "immunity": {
+   "id": "immunity",
+   "tier": "prismatic",
+   "name": "萬象免疫",
+   "icon": "status_artifact",
+   "desc": "每場戰鬥開始時獲得 3 層人工製品與 2 點敏捷。",
+   "fx": {
+    "start": [
+     {
+      "status": "artifact",
+      "amount": 3
+     },
+     {
+      "status": "dexterity",
+      "amount": 2
+     }
+    ]
+   }
+  }
+ },
+ "enemy": {
+  "hard_shell": {
+   "id": "hard_shell",
+   "tier": "silver",
+   "name": "硬殼",
+   "icon": "intent_block",
+   "desc": "敵人戰鬥開始時獲得 8 點格擋。",
+   "fx": {
+    "start_block": 8
+   }
+  },
+  "minor_might": {
+   "id": "minor_might",
+   "tier": "silver",
+   "name": "小力",
+   "icon": "status_strength",
+   "desc": "敵人戰鬥開始時獲得 1 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "strength",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  "spines": {
+   "id": "spines",
+   "tier": "silver",
+   "name": "尖刺",
+   "icon": "status_thorns",
+   "desc": "敵人獲得 1 層荊棘。",
+   "fx": {
+    "start": [
+     {
+      "status": "thorns",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  "thick_hide": {
+   "id": "thick_hide",
+   "tier": "silver",
+   "name": "厚皮",
+   "icon": "heart",
+   "desc": "敵人最大生命 +10%。",
+   "fx": {
+    "hp_pct": 10
+   }
+  },
+  "sharp": {
+   "id": "sharp",
+   "tier": "silver",
+   "name": "磨利",
+   "icon": "intent_attack",
+   "desc": "敵人每次攻擊傷害 +1。",
+   "fx": {
+    "dmg_bonus": 1
+   }
+  },
+  "rage_e": {
+   "id": "rage_e",
+   "tier": "gold",
+   "name": "狂暴",
+   "icon": "status_strength",
+   "desc": "敵人戰鬥開始時獲得 2 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "strength",
+      "amount": 2
+     }
+    ]
+   }
+  },
+  "iron_skin": {
+   "id": "iron_skin",
+   "tier": "gold",
+   "name": "鐵皮",
+   "icon": "status_metallicize",
+   "desc": "敵人每回合結束時獲得 4 點格擋。",
+   "fx": {
+    "start": [
+     {
+      "status": "metallicize",
+      "amount": 4
+     }
+    ]
+   }
+  },
+  "bramble_e": {
+   "id": "bramble_e",
+   "tier": "gold",
+   "name": "荊棘叢",
+   "icon": "status_thorns",
+   "desc": "敵人獲得 3 層荊棘。",
+   "fx": {
+    "start": [
+     {
+      "status": "thorns",
+      "amount": 3
+     }
+    ]
+   }
+  },
+  "giant": {
+   "id": "giant",
+   "tier": "gold",
+   "name": "巨大化",
+   "icon": "strawberry",
+   "desc": "敵人最大生命 +25%。",
+   "fx": {
+    "hp_pct": 25
+   }
+  },
+  "ritual_e": {
+   "id": "ritual_e",
+   "tier": "gold",
+   "name": "黑暗儀式",
+   "icon": "status_ritual",
+   "desc": "敵人每回合獲得 1 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "ritual",
+      "amount": 1
+     }
+    ]
+   }
+  },
+  "regen_e": {
+   "id": "regen_e",
+   "tier": "gold",
+   "name": "再生",
+   "icon": "pear",
+   "desc": "敵人每回合回復 3 點生命。",
+   "fx": {
+    "turn_heal": 3
+   }
+  },
+  "keen": {
+   "id": "keen",
+   "tier": "gold",
+   "name": "鋒銳",
+   "icon": "intent_attack",
+   "desc": "敵人每次攻擊傷害 +2。",
+   "fx": {
+    "dmg_bonus": 2
+   }
+  },
+  "godforce": {
+   "id": "godforce",
+   "tier": "prismatic",
+   "name": "魔神之力",
+   "icon": "status_strength",
+   "desc": "敵人戰鬥開始時獲得 4 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "strength",
+      "amount": 4
+     }
+    ]
+   }
+  },
+  "undying": {
+   "id": "undying",
+   "tier": "prismatic",
+   "name": "不滅",
+   "icon": "meat_on_bones",
+   "desc": "敵人最大生命 +50%。",
+   "fx": {
+    "hp_pct": 50
+   }
+  },
+  "bulwark_e": {
+   "id": "bulwark_e",
+   "tier": "prismatic",
+   "name": "鐵壁",
+   "icon": "status_metallicize",
+   "desc": "敵人每回合結束時獲得 8 點格擋。",
+   "fx": {
+    "start": [
+     {
+      "status": "metallicize",
+      "amount": 8
+     }
+    ]
+   }
+  },
+  "vengeance": {
+   "id": "vengeance",
+   "tier": "prismatic",
+   "name": "復仇之刺",
+   "icon": "status_thorns",
+   "desc": "敵人獲得 5 層荊棘。",
+   "fx": {
+    "start": [
+     {
+      "status": "thorns",
+      "amount": 5
+     }
+    ]
+   }
+  },
+  "frenzy_rite": {
+   "id": "frenzy_rite",
+   "tier": "prismatic",
+   "name": "狂熱儀式",
+   "icon": "status_ritual",
+   "desc": "敵人每回合獲得 2 點力量。",
+   "fx": {
+    "start": [
+     {
+      "status": "ritual",
+      "amount": 2
+     }
+    ]
+   }
+  },
+  "warded": {
+   "id": "warded",
+   "tier": "prismatic",
+   "name": "結界",
+   "icon": "status_artifact",
+   "desc": "敵人獲得 2 層人工製品，且每次攻擊傷害 +2。",
+   "fx": {
+    "start": [
+     {
+      "status": "artifact",
+      "amount": 2
+     }
+    ],
+    "dmg_bonus": 2
+   }
+  }
+ }
+}
