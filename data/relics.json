@@ -1,0 +1,142 @@
+{
+ "burning_blood": {
+  "name": "燃燒之血",
+  "desc": "戰鬥結束後回復 6 點生命",
+  "price": 0
+ },
+ "vajra": {
+  "name": "金剛杵",
+  "desc": "每場戰鬥開始時獲得 1 點力量",
+  "price": 150
+ },
+ "anchor": {
+  "name": "船錨",
+  "desc": "每場戰鬥第一回合獲得 10 點格擋",
+  "price": 120
+ },
+ "lantern": {
+  "name": "提燈",
+  "desc": "每場戰鬥第一回合多 1 點能量",
+  "price": 150
+ },
+ "bag_of_prep": {
+  "name": "準備背包",
+  "desc": "每場戰鬥第一回合多抽 2 張牌",
+  "price": 120
+ },
+ "strawberry": {
+  "name": "草莓",
+  "desc": "拾取時最大生命 +7",
+  "price": 100
+ },
+ "orichalcum": {
+  "name": "奧利哈鋼",
+  "desc": "回合結束時若沒有格擋，獲得 6 點格擋",
+  "price": 130
+ },
+ "meat_on_bones": {
+  "name": "骨上肉",
+  "desc": "戰鬥結束時若生命不超過一半，回復 12 點生命",
+  "price": 120
+ },
+ "bronze_scales": {
+  "name": "青銅鱗片",
+  "desc": "每場戰鬥開始時獲得 3 點荊棘",
+  "price": 110
+ },
+ "happy_flower": {
+  "name": "快樂花",
+  "desc": "每 3 回合獲得 1 點能量",
+  "price": 140
+ },
+ "bag_of_marbles": {
+  "name": "彈珠袋",
+  "desc": "每場戰鬥開始時，所有敵人獲得 1 層易傷",
+  "price": 100
+ },
+ "blood_vial": {
+  "name": "血瓶",
+  "desc": "每場戰鬥開始時回復 2 點生命",
+  "price": 80
+ },
+ "oddly_smooth_stone": {
+  "name": "圓滑石",
+  "desc": "每場戰鬥開始時獲得 1 點敏捷",
+  "price": 120
+ },
+ "horn_cleat": {
+  "name": "號角扣",
+  "desc": "每場戰鬥第 2 回合獲得 14 點格擋",
+  "price": 110
+ },
+ "bird_faced_urn": {
+  "name": "鳥面甕",
+  "desc": "每打出一張能力牌，回復 2 點生命",
+  "price": 130
+ },
+ "mango": {
+  "name": "芒果",
+  "desc": "拾取時最大生命 +14",
+  "price": 150
+ },
+ "pear": {
+  "name": "梨子",
+  "desc": "拾取時最大生命 +10",
+  "price": 120
+ },
+ "old_coin": {
+  "name": "古老硬幣",
+  "desc": "拾取時獲得 300 金幣",
+  "price": 100
+ },
+ "regal_pillow": {
+  "name": "皇家枕頭",
+  "desc": "休息時額外回復 15 點生命",
+  "price": 110
+ },
+ "whetstone": {
+  "name": "磨刀石",
+  "desc": "拾取時隨機升級 2 張攻擊牌",
+  "price": 130
+ },
+ "potion_belt": {
+  "name": "藥水腰帶",
+  "desc": "藥水欄位 +2",
+  "price": 100
+ },
+ "ornamental_fan": {
+  "name": "裝飾扇",
+  "desc": "每打出 3 張攻擊牌獲得 4 點格擋",
+  "price": 100
+ },
+ "nunchaku": {
+  "name": "雙截棍",
+  "desc": "每打出 10 張攻擊牌獲得 1 點能量",
+  "price": 110
+ },
+ "ink_bottle": {
+  "name": "墨水瓶",
+  "desc": "每打出 10 張牌抽 1 張牌",
+  "price": 110
+ },
+ "red_skull": {
+  "name": "紅頭骨",
+  "desc": "生命低於一半時獲得 3 點力量",
+  "price": 90
+ },
+ "toy_ornithopter": {
+  "name": "玩具飛行器",
+  "desc": "使用藥水時回復 5 點生命",
+  "price": 90
+ },
+ "ring_of_the_snake": {
+  "name": "蛇戒",
+  "desc": "每場戰鬥第一回合多抽 2 張牌",
+  "price": 120
+ },
+ "mercury_hourglass": {
+  "name": "水銀沙漏",
+  "desc": "每回合開始對所有敵人造成 3 點傷害",
+  "price": 130
+ }
+}

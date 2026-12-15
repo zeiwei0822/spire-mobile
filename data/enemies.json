@@ -1,0 +1,1074 @@
+{
+ "jaw_worm": {
+  "name": "顎蟲",
+  "hp": [
+   40,
+   44
+  ],
+  "moves": [
+   {
+    "id": "chomp",
+    "intent": "attack",
+    "damage": 11
+   },
+   {
+    "id": "bellow",
+    "intent": "buff",
+    "block": 6,
+    "apply": {
+     "status": "strength",
+     "amount": 3
+    }
+   },
+   {
+    "id": "thrash",
+    "intent": "attack",
+    "damage": 7,
+    "block": 5
+   }
+  ]
+ },
+ "cultist": {
+  "name": "邪教徒",
+  "hp": [
+   48,
+   54
+  ],
+  "moves": [
+   {
+    "id": "incantation",
+    "intent": "buff",
+    "apply": {
+     "status": "ritual",
+     "amount": 2
+    }
+   },
+   {
+    "id": "dark_strike",
+    "intent": "attack",
+    "damage": 6
+   }
+  ]
+ },
+ "louse": {
+  "name": "蝨子",
+  "hp": [
+   10,
+   15
+  ],
+  "moves": [
+   {
+    "id": "bite",
+    "intent": "attack",
+    "damage": 6
+   },
+   {
+    "id": "bite",
+    "intent": "attack",
+    "damage": 6
+   },
+   {
+    "id": "grow",
+    "intent": "buff",
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ "slime": {
+  "name": "史萊姆",
+  "hp": [
+   28,
+   32
+  ],
+  "moves": [
+   {
+    "id": "lick",
+    "intent": "debuff",
+    "apply_player": {
+     "status": "weak",
+     "amount": 1
+    }
+   },
+   {
+    "id": "tackle",
+    "intent": "attack",
+    "damage": 8
+   },
+   {
+    "id": "tackle",
+    "intent": "attack",
+    "damage": 8
+   }
+  ]
+ },
+ "gremlin_nob": {
+  "name": "地精頭目",
+  "hp": [
+   82,
+   86
+  ],
+  "moves": [
+   {
+    "id": "bellow",
+    "intent": "buff",
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   },
+   {
+    "id": "rush",
+    "intent": "attack",
+    "damage": 14
+   },
+   {
+    "id": "skull_bash",
+    "intent": "attack",
+    "damage": 6,
+    "apply_player": {
+     "status": "vulnerable",
+     "amount": 2
+    }
+   },
+   {
+    "id": "rush",
+    "intent": "attack",
+    "damage": 14
+   }
+  ]
+ },
+ "sentinel": {
+  "name": "哨兵",
+  "hp": [
+   70,
+   76
+  ],
+  "moves": [
+   {
+    "id": "beam",
+    "intent": "attack",
+    "damage": 9
+   },
+   {
+    "id": "glare",
+    "intent": "debuff",
+    "block": 8,
+    "apply_player": {
+     "status": "weak",
+     "amount": 2
+    }
+   },
+   {
+    "id": "slam",
+    "intent": "attack",
+    "damage": 15
+   }
+  ],
+  "start": [
+   {
+    "status": "artifact",
+    "amount": 1
+   }
+  ]
+ },
+ "guardian": {
+  "name": "守護者",
+  "hp": [
+   130,
+   136
+  ],
+  "moves": [
+   {
+    "id": "charge",
+    "intent": "buff",
+    "block": 15,
+    "apply": {
+     "status": "strength",
+     "amount": 1
+    }
+   },
+   {
+    "id": "whirlwind",
+    "intent": "attack",
+    "damage": 5,
+    "hits": 4
+   },
+   {
+    "id": "fierce_bash",
+    "intent": "attack",
+    "damage": 22
+   },
+   {
+    "id": "roll_attack",
+    "intent": "attack",
+    "damage": 10,
+    "apply_player": {
+     "status": "vulnerable",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "fungi_beast": {
+  "name": "真菌獸",
+  "hp": [
+   24,
+   28
+  ],
+  "moves": [
+   {
+    "id": "bite",
+    "intent": "attack",
+    "damage": 6
+   },
+   {
+    "id": "bite",
+    "intent": "attack",
+    "damage": 6
+   },
+   {
+    "id": "grow",
+    "intent": "buff",
+    "apply": {
+     "status": "strength",
+     "amount": 3
+    }
+   }
+  ]
+ },
+ "book_of_stabbing": {
+  "name": "刺擊之書",
+  "hp": [
+   90,
+   96
+  ],
+  "moves": [
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 2
+   },
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 3
+   },
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 4
+   },
+   {
+    "id": "rest",
+    "intent": "buff",
+    "block": 10
+   }
+  ]
+ },
+ "acid_slime": {
+  "name": "酸液史萊姆",
+  "hp": [
+   30,
+   34
+  ],
+  "moves": [
+   {
+    "id": "corrosive_spit",
+    "intent": "attack",
+    "damage": 7,
+    "add_card": {
+     "card": "slimed",
+     "count": 1
+    }
+   },
+   {
+    "id": "lick",
+    "intent": "debuff",
+    "apply_player": {
+     "status": "weak",
+     "amount": 1
+    }
+   },
+   {
+    "id": "tackle",
+    "intent": "attack",
+    "damage": 10
+   }
+  ]
+ },
+ "looter": {
+  "name": "劫匪",
+  "hp": [
+   44,
+   48
+  ],
+  "moves": [
+   {
+    "id": "mug",
+    "intent": "attack",
+    "damage": 10
+   },
+   {
+    "id": "mug",
+    "intent": "attack",
+    "damage": 10
+   },
+   {
+    "id": "smoke_bomb",
+    "intent": "buff",
+    "block": 8
+   },
+   {
+    "id": "lunge",
+    "intent": "attack",
+    "damage": 12,
+    "add_card": {
+     "card": "wound",
+     "count": 1
+    }
+   }
+  ]
+ },
+ "mad_gremlin": {
+  "name": "瘋狂地精",
+  "hp": [
+   20,
+   24
+  ],
+  "moves": [
+   {
+    "id": "scratch",
+    "intent": "attack",
+    "damage": 4
+   },
+   {
+    "id": "scratch",
+    "intent": "attack",
+    "damage": 4
+   },
+   {
+    "id": "frenzy",
+    "intent": "buff",
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   },
+   {
+    "id": "scratch",
+    "intent": "attack",
+    "damage": 4
+   }
+  ]
+ },
+ "spiker": {
+  "name": "尖刺怪",
+  "hp": [
+   42,
+   46
+  ],
+  "moves": [
+   {
+    "id": "spike_up",
+    "intent": "buff",
+    "apply": {
+     "status": "thorns",
+     "amount": 3
+    }
+   },
+   {
+    "id": "cut",
+    "intent": "attack",
+    "damage": 7
+   },
+   {
+    "id": "cut",
+    "intent": "attack",
+    "damage": 7
+   },
+   {
+    "id": "spike_up",
+    "intent": "buff",
+    "apply": {
+     "status": "thorns",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ "slime_boss": {
+  "name": "史萊姆王",
+  "hp": [
+   130,
+   136
+  ],
+  "moves": [
+   {
+    "id": "goop_spray",
+    "intent": "debuff",
+    "add_card": {
+     "card": "slimed",
+     "count": 3
+    }
+   },
+   {
+    "id": "preparing",
+    "intent": "buff",
+    "block": 12,
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   },
+   {
+    "id": "slam",
+    "intent": "attack",
+    "damage": 28
+   },
+   {
+    "id": "goop_spray",
+    "intent": "debuff",
+    "add_card": {
+     "card": "slimed",
+     "count": 2
+    },
+    "apply_player": {
+     "status": "weak",
+     "amount": 1
+    }
+   },
+   {
+    "id": "slam",
+    "intent": "attack",
+    "damage": 20
+   }
+  ]
+ },
+ "bandit_bear": {
+  "name": "強盜熊",
+  "hp": [
+   38,
+   42
+  ],
+  "moves": [
+   {
+    "id": "maul",
+    "intent": "attack",
+    "damage": 18
+   },
+   {
+    "id": "bear_hug",
+    "intent": "debuff",
+    "apply_player": {
+     "status": "dexterity",
+     "amount": -2
+    }
+   },
+   {
+    "id": "lunge",
+    "intent": "attack",
+    "damage": 9,
+    "block": 9
+   }
+  ]
+ },
+ "snake_plant": {
+  "name": "蛇形植物",
+  "hp": [
+   60,
+   64
+  ],
+  "moves": [
+   {
+    "id": "chomp",
+    "intent": "attack",
+    "damage": 7,
+    "hits": 3
+   },
+   {
+    "id": "chomp",
+    "intent": "attack",
+    "damage": 7,
+    "hits": 3
+   },
+   {
+    "id": "spores",
+    "intent": "debuff",
+    "apply_player": [
+     {
+      "status": "weak",
+      "amount": 2
+     },
+     {
+      "status": "frail",
+      "amount": 2
+     }
+    ]
+   }
+  ]
+ },
+ "shelled_parasite": {
+  "name": "硬殼寄生蟲",
+  "hp": [
+   66,
+   70
+  ],
+  "moves": [
+   {
+    "id": "double_strike",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 2,
+    "apply_player": {
+     "status": "frail",
+     "amount": 1
+    }
+   },
+   {
+    "id": "suck",
+    "intent": "attack",
+    "damage": 10
+   },
+   {
+    "id": "fell",
+    "intent": "attack",
+    "damage": 18,
+    "apply_player": {
+     "status": "frail",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ "chosen": {
+  "name": "被選中者",
+  "hp": [
+   90,
+   96
+  ],
+  "moves": [
+   {
+    "id": "poke",
+    "intent": "attack",
+    "damage": 5,
+    "hits": 2
+   },
+   {
+    "id": "hex",
+    "intent": "debuff",
+    "apply_player": {
+     "status": "vulnerable",
+     "amount": 2
+    }
+   },
+   {
+    "id": "zap",
+    "intent": "attack",
+    "damage": 18
+   },
+   {
+    "id": "drain",
+    "intent": "buff",
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    },
+    "apply_player": {
+     "status": "weak",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ "slaver_blue": {
+  "name": "藍奴隸販子",
+  "hp": [
+   40,
+   44
+  ],
+  "moves": [
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 10
+   },
+   {
+    "id": "rake",
+    "intent": "attack",
+    "damage": 6,
+    "apply_player": {
+     "status": "weak",
+     "amount": 1
+    }
+   },
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 10
+   }
+  ]
+ },
+ "slaver_red": {
+  "name": "紅奴隸販子",
+  "hp": [
+   42,
+   46
+  ],
+  "moves": [
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 11
+   },
+   {
+    "id": "scrape",
+    "intent": "attack",
+    "damage": 7,
+    "apply_player": {
+     "status": "vulnerable",
+     "amount": 1
+    }
+   },
+   {
+    "id": "stab",
+    "intent": "attack",
+    "damage": 11
+   }
+  ]
+ },
+ "taskmaster": {
+  "name": "監工",
+  "hp": [
+   64,
+   68
+  ],
+  "moves": [
+   {
+    "id": "scouring_whip",
+    "intent": "attack",
+    "damage": 7,
+    "add_card": {
+     "card": "wound",
+     "count": 1
+    }
+   },
+   {
+    "id": "scouring_whip",
+    "intent": "attack",
+    "damage": 7,
+    "add_card": {
+     "card": "wound",
+     "count": 2
+    }
+   },
+   {
+    "id": "command",
+    "intent": "buff",
+    "block": 10,
+    "apply": {
+     "status": "strength",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "bronze_automaton": {
+  "name": "青銅自動機",
+  "hp": [
+   200,
+   210
+  ],
+  "moves": [
+   {
+    "id": "boost",
+    "intent": "buff",
+    "block": 9,
+    "apply": {
+     "status": "strength",
+     "amount": 3
+    }
+   },
+   {
+    "id": "flail",
+    "intent": "attack",
+    "damage": 7,
+    "hits": 2
+   },
+   {
+    "id": "flail",
+    "intent": "attack",
+    "damage": 7,
+    "hits": 2
+   },
+   {
+    "id": "hyper_beam",
+    "intent": "attack",
+    "damage": 38
+   },
+   {
+    "id": "boost",
+    "intent": "buff",
+    "block": 9,
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   }
+  ],
+  "start": [
+   {
+    "status": "artifact",
+    "amount": 3
+   }
+  ]
+ },
+ "collector": {
+  "name": "收藏家",
+  "hp": [
+   180,
+   190
+  ],
+  "moves": [
+   {
+    "id": "fireball",
+    "intent": "attack",
+    "damage": 18
+   },
+   {
+    "id": "mega_debuff",
+    "intent": "debuff",
+    "apply_player": [
+     {
+      "status": "weak",
+      "amount": 3
+     },
+     {
+      "status": "vulnerable",
+      "amount": 3
+     },
+     {
+      "status": "frail",
+      "amount": 3
+     }
+    ]
+   },
+   {
+    "id": "revive",
+    "intent": "buff",
+    "block": 15,
+    "apply": {
+     "status": "strength",
+     "amount": 3
+    }
+   },
+   {
+    "id": "fireball",
+    "intent": "attack",
+    "damage": 18
+   }
+  ]
+ },
+ "orb_walker": {
+  "name": "球體行者",
+  "hp": [
+   92,
+   96
+  ],
+  "moves": [
+   {
+    "id": "claw",
+    "intent": "attack",
+    "damage": 10
+   },
+   {
+    "id": "laser",
+    "intent": "attack",
+    "damage": 12,
+    "add_card": {
+     "card": "dazed",
+     "count": 1
+    }
+   },
+   {
+    "id": "claw",
+    "intent": "attack",
+    "damage": 10
+   }
+  ]
+ },
+ "darkling": {
+  "name": "暗影靈",
+  "hp": [
+   52,
+   58
+  ],
+  "moves": [
+   {
+    "id": "nip",
+    "intent": "attack",
+    "damage": 9
+   },
+   {
+    "id": "chomp",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 2
+   },
+   {
+    "id": "harden",
+    "intent": "buff",
+    "block": 12,
+    "apply": {
+     "status": "strength",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "writhing_mass": {
+  "name": "蠕動肉塊",
+  "hp": [
+   160,
+   166
+  ],
+  "moves": [
+   {
+    "id": "wallop",
+    "intent": "attack",
+    "damage": 15
+   },
+   {
+    "id": "multi_strike",
+    "intent": "attack",
+    "damage": 7,
+    "hits": 3
+   },
+   {
+    "id": "implant",
+    "intent": "attack",
+    "damage": 10,
+    "add_card": {
+     "card": "injury",
+     "count": 1
+    }
+   },
+   {
+    "id": "flail",
+    "intent": "attack",
+    "damage": 9,
+    "apply_player": {
+     "status": "weak",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ "repulsor": {
+  "name": "斥力獸",
+  "hp": [
+   30,
+   34
+  ],
+  "moves": [
+   {
+    "id": "bash",
+    "intent": "attack",
+    "damage": 11
+   },
+   {
+    "id": "repulse",
+    "intent": "debuff",
+    "add_card": {
+     "card": "dazed",
+     "count": 2
+    }
+   },
+   {
+    "id": "bash",
+    "intent": "attack",
+    "damage": 11
+   }
+  ]
+ },
+ "nemesis": {
+  "name": "復仇者",
+  "hp": [
+   185,
+   190
+  ],
+  "moves": [
+   {
+    "id": "debilitate",
+    "intent": "debuff",
+    "damage": 8,
+    "apply_player": [
+     {
+      "status": "vulnerable",
+      "amount": 3
+     },
+     {
+      "status": "weak",
+      "amount": 2
+     }
+    ]
+   },
+   {
+    "id": "scythe",
+    "intent": "attack",
+    "damage": 40
+   },
+   {
+    "id": "attack",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 3
+   },
+   {
+    "id": "harden",
+    "intent": "buff",
+    "block": 20,
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ "giant_head": {
+  "name": "巨頭",
+  "hp": [
+   230,
+   240
+  ],
+  "moves": [
+   {
+    "id": "glare",
+    "intent": "debuff",
+    "apply_player": {
+     "status": "weak",
+     "amount": 2
+    }
+   },
+   {
+    "id": "count",
+    "intent": "attack",
+    "damage": 13
+   },
+   {
+    "id": "count",
+    "intent": "attack",
+    "damage": 16
+   },
+   {
+    "id": "it_is_time",
+    "intent": "attack",
+    "damage": 30
+   },
+   {
+    "id": "count",
+    "intent": "attack",
+    "damage": 20
+   }
+  ],
+  "start": [
+   {
+    "status": "artifact",
+    "amount": 1
+   }
+  ]
+ },
+ "awakened_one": {
+  "name": "覺醒者",
+  "hp": [
+   240,
+   250
+  ],
+  "moves": [
+   {
+    "id": "slash",
+    "intent": "attack",
+    "damage": 20
+   },
+   {
+    "id": "soul_strike",
+    "intent": "attack",
+    "damage": 6,
+    "hits": 4
+   },
+   {
+    "id": "rebirth",
+    "intent": "buff",
+    "block": 20,
+    "apply": {
+     "status": "strength",
+     "amount": 3
+    }
+   },
+   {
+    "id": "dark_echo",
+    "intent": "attack",
+    "damage": 36
+   }
+  ]
+ },
+ "time_eater": {
+  "name": "時間吞噬者",
+  "hp": [
+   250,
+   260
+  ],
+  "moves": [
+   {
+    "id": "reverberate",
+    "intent": "attack",
+    "damage": 7,
+    "hits": 3
+   },
+   {
+    "id": "ripple",
+    "intent": "debuff",
+    "block": 20,
+    "apply_player": [
+     {
+      "status": "vulnerable",
+      "amount": 1
+     },
+     {
+      "status": "weak",
+      "amount": 1
+     }
+    ]
+   },
+   {
+    "id": "head_slam",
+    "intent": "attack",
+    "damage": 26,
+    "add_card": {
+     "card": "dazed",
+     "count": 2
+    }
+   },
+   {
+    "id": "haste",
+    "intent": "buff",
+    "block": 10,
+    "apply": {
+     "status": "strength",
+     "amount": 2
+    }
+   }
+  ],
+  "start": [
+   {
+    "status": "artifact",
+    "amount": 2
+   }
+  ]
+ }
+}

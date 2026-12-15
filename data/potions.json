@@ -1,0 +1,128 @@
+{
+ "fire_potion": {
+  "name": "火焰藥水",
+  "target": "enemy",
+  "price": 50,
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 20
+   }
+  ]
+ },
+ "block_potion": {
+  "name": "格擋藥水",
+  "target": "self",
+  "price": 40,
+  "effects": [
+   {
+    "op": "block",
+    "amount": 12
+   }
+  ]
+ },
+ "strength_potion": {
+  "name": "力量藥水",
+  "target": "self",
+  "price": 60,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "strength",
+    "amount": 2
+   }
+  ]
+ },
+ "swift_potion": {
+  "name": "迅捷藥水",
+  "target": "self",
+  "price": 40,
+  "effects": [
+   {
+    "op": "draw",
+    "amount": 3
+   }
+  ]
+ },
+ "health_potion": {
+  "name": "治療藥水",
+  "target": "self",
+  "price": 60,
+  "effects": [
+   {
+    "op": "heal",
+    "amount": 15
+   }
+  ]
+ },
+ "weak_potion": {
+  "name": "虛弱藥水",
+  "target": "enemy",
+  "price": 40,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "weak",
+    "amount": 3
+   }
+  ]
+ },
+ "poison_potion": {
+  "name": "毒藥",
+  "target": "enemy",
+  "price": 50,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "poison",
+    "amount": 6
+   }
+  ]
+ },
+ "dexterity_potion": {
+  "name": "敏捷藥水",
+  "target": "self",
+  "price": 55,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "dexterity",
+    "amount": 2
+   }
+  ]
+ },
+ "fear_potion": {
+  "name": "恐懼藥水",
+  "target": "enemy",
+  "price": 40,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "vulnerable",
+    "amount": 3
+   }
+  ]
+ },
+ "explosive_potion": {
+  "name": "爆炸藥水",
+  "target": "all_enemies",
+  "price": 50,
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 10
+   }
+  ]
+ },
+ "energy_potion": {
+  "name": "能量藥水",
+  "target": "self",
+  "price": 50,
+  "effects": [
+   {
+    "op": "energy",
+    "amount": 2
+   }
+  ]
+ }
+}

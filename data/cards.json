@@ -1,0 +1,1840 @@
+{
+ "strike": {
+  "name": "打擊",
+  "rarity": "starter",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 6
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 9
+    }
+   ]
+  }
+ },
+ "defend": {
+  "name": "防禦",
+  "rarity": "starter",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 8
+    }
+   ]
+  }
+ },
+ "bash": {
+  "name": "痛擊",
+  "rarity": "starter",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 8
+   },
+   {
+    "op": "apply",
+    "status": "vulnerable",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "apply",
+     "status": "vulnerable",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "cleave": {
+  "name": "橫掃",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 8
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 11
+    }
+   ]
+  }
+ },
+ "pommel": {
+  "name": "柄擊",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 9
+   },
+   {
+    "op": "draw",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "draw",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "shrug": {
+  "name": "聳肩無視",
+  "rarity": "common",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 8
+   },
+   {
+    "op": "draw",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 11
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ]
+  }
+ },
+ "twin_strike": {
+  "name": "雙重打擊",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 5
+   },
+   {
+    "op": "damage",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 7
+    },
+    {
+     "op": "damage",
+     "amount": 7
+    }
+   ]
+  }
+ },
+ "iron_wave": {
+  "name": "鐵斬波",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 5
+   },
+   {
+    "op": "damage",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 7
+    },
+    {
+     "op": "damage",
+     "amount": 7
+    }
+   ]
+  }
+ },
+ "clothesline": {
+  "name": "晾衣繩",
+  "rarity": "common",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 12
+   },
+   {
+    "op": "apply",
+    "status": "weak",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 14
+    },
+    {
+     "op": "apply",
+     "status": "weak",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "thunderclap": {
+  "name": "雷鳴",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 4
+   },
+   {
+    "op": "apply",
+    "status": "vulnerable",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 7
+    },
+    {
+     "op": "apply",
+     "status": "vulnerable",
+     "amount": 1
+    }
+   ]
+  }
+ },
+ "true_grit": {
+  "name": "堅毅",
+  "rarity": "common",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 7
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 10
+    }
+   ]
+  }
+ },
+ "heavy_blade": {
+  "name": "重刃",
+  "rarity": "common",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 14
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 18
+    }
+   ]
+  }
+ },
+ "inflame": {
+  "name": "燃燒",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "strength",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "strength",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "uppercut": {
+  "name": "上勾拳",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 13
+   },
+   {
+    "op": "apply",
+    "status": "weak",
+    "amount": 1
+   },
+   {
+    "op": "apply",
+    "status": "vulnerable",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 15
+    },
+    {
+     "op": "apply",
+     "status": "weak",
+     "amount": 2
+    },
+    {
+     "op": "apply",
+     "status": "vulnerable",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "battle_trance": {
+  "name": "戰鬥專注",
+  "rarity": "uncommon",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "draw",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 4
+    }
+   ]
+  }
+ },
+ "carnage": {
+  "name": "大屠殺",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 20
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 28
+    }
+   ]
+  }
+ },
+ "impervious": {
+  "name": "堅不可摧",
+  "rarity": "rare",
+  "cost": 2,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 30
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 40
+    }
+   ]
+  }
+ },
+ "demon_form": {
+  "name": "惡魔形態",
+  "rarity": "rare",
+  "cost": 3,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "ritual",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "ritual",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "bludgeon": {
+  "name": "重錘",
+  "rarity": "rare",
+  "cost": 3,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 32
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 42
+    }
+   ]
+  }
+ },
+ "wild_strike": {
+  "name": "狂野打擊",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 12
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 17
+    }
+   ]
+  }
+ },
+ "flame_barrier": {
+  "name": "烈焰屏障",
+  "rarity": "common",
+  "cost": 2,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 12
+   },
+   {
+    "op": "draw",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 16
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ]
+  }
+ },
+ "shockwave": {
+  "name": "震波",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "skill",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "weak",
+    "amount": 3
+   },
+   {
+    "op": "apply",
+    "status": "vulnerable",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "cost": 1,
+   "effects": [
+    {
+     "op": "apply",
+     "status": "weak",
+     "amount": 3
+    },
+    {
+     "op": "apply",
+     "status": "vulnerable",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "immolate": {
+  "name": "焚身",
+  "rarity": "rare",
+  "cost": 2,
+  "type": "attack",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 21
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 28
+    }
+   ]
+  }
+ },
+ "anger": {
+  "name": "憤怒",
+  "rarity": "common",
+  "cost": 0,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 6
+   },
+   {
+    "op": "add_card",
+    "card": "anger"
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 8
+    },
+    {
+     "op": "add_card",
+     "card": "anger+"
+    }
+   ]
+  }
+ },
+ "pummel": {
+  "name": "連擊",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 2,
+    "hits": 4
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 2,
+     "hits": 5
+    }
+   ]
+  }
+ },
+ "bloodletting": {
+  "name": "放血",
+  "rarity": "uncommon",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "lose_hp",
+    "amount": 3
+   },
+   {
+    "op": "energy",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "lose_hp",
+     "amount": 3
+    },
+    {
+     "op": "energy",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "offering": {
+  "name": "祭品",
+  "rarity": "rare",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "lose_hp",
+    "amount": 6
+   },
+   {
+    "op": "energy",
+    "amount": 2
+   },
+   {
+    "op": "draw",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "lose_hp",
+     "amount": 6
+    },
+    {
+     "op": "energy",
+     "amount": 2
+    },
+    {
+     "op": "draw",
+     "amount": 5
+    }
+   ]
+  }
+ },
+ "intimidate": {
+  "name": "威嚇",
+  "rarity": "uncommon",
+  "cost": 0,
+  "type": "skill",
+  "target": "all_enemies",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "weak",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "weak",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "disarm": {
+  "name": "繳械",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "enemy",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "apply",
+    "status": "strength",
+    "amount": -2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "strength",
+     "amount": -3
+    }
+   ]
+  }
+ },
+ "metallicize": {
+  "name": "金屬化",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "metallicize",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "metallicize",
+     "amount": 4
+    }
+   ]
+  }
+ },
+ "ghostly_armor": {
+  "name": "幽靈護甲",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "ethereal": true,
+  "effects": [
+   {
+    "op": "block",
+    "amount": 10
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 13
+    }
+   ]
+  }
+ },
+ "seeing_red": {
+  "name": "怒視",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "energy",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "cost": 0
+  }
+ },
+ "protect": {
+  "name": "保護",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "skill",
+  "target": "self",
+  "retain": true,
+  "effects": [
+   {
+    "op": "block",
+    "amount": 12
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 16
+    }
+   ]
+  }
+ },
+ "deadly_poison": {
+  "name": "劇毒",
+  "rarity": "common",
+  "cost": 1,
+  "type": "skill",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "poison",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "poison",
+     "amount": 7
+    }
+   ]
+  }
+ },
+ "footwork": {
+  "name": "腳步",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "dexterity",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "dexterity",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "wound": {
+  "name": "傷口",
+  "rarity": "special",
+  "cost": 0,
+  "type": "status",
+  "target": "self",
+  "unplayable": true,
+  "effects": []
+ },
+ "dazed": {
+  "name": "暈眩",
+  "rarity": "special",
+  "cost": 0,
+  "type": "status",
+  "target": "self",
+  "unplayable": true,
+  "ethereal": true,
+  "effects": []
+ },
+ "slimed": {
+  "name": "黏液",
+  "rarity": "special",
+  "cost": 1,
+  "type": "status",
+  "target": "self",
+  "exhaust": true,
+  "effects": []
+ },
+ "flex": {
+  "name": "屈伸",
+  "rarity": "common",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "strength",
+    "amount": 2
+   },
+   {
+    "op": "apply",
+    "status": "strength_down",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "strength",
+     "amount": 4
+    },
+    {
+     "op": "apply",
+     "status": "strength_down",
+     "amount": 4
+    }
+   ]
+  }
+ },
+ "feel_no_pain": {
+  "name": "無痛",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "feel_no_pain",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "feel_no_pain",
+     "amount": 4
+    }
+   ]
+  }
+ },
+ "barricade": {
+  "name": "壁壘",
+  "rarity": "rare",
+  "cost": 3,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "barricade",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "cost": 2
+  }
+ },
+ "combust": {
+  "name": "燃燒",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "combust",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "combust",
+     "amount": 7
+    }
+   ]
+  }
+ },
+ "brutality": {
+  "name": "暴行",
+  "rarity": "rare",
+  "cost": 0,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "brutality",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "cost": 0,
+   "innate": true
+  }
+ },
+ "body_slam": {
+  "name": "全身撞擊",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 0,
+    "from": "block"
+   }
+  ],
+  "upgrade": {
+   "cost": 0
+  }
+ },
+ "hemokinesis": {
+  "name": "血靈",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "lose_hp",
+    "amount": 2
+   },
+   {
+    "op": "damage",
+    "amount": 15
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "lose_hp",
+     "amount": 2
+    },
+    {
+     "op": "damage",
+     "amount": 20
+    }
+   ]
+  }
+ },
+ "power_through": {
+  "name": "硬撐",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "add_hand",
+    "card": "wound",
+    "count": 2
+   },
+   {
+    "op": "block",
+    "amount": 15
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "add_hand",
+     "card": "wound",
+     "count": 2
+    },
+    {
+     "op": "block",
+     "amount": 20
+    }
+   ]
+  }
+ },
+ "entrench": {
+  "name": "鞏固",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "double_block"
+   }
+  ],
+  "upgrade": {
+   "cost": 1
+  }
+ },
+ "limit_break": {
+  "name": "突破極限",
+  "rarity": "rare",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "double_status",
+    "status": "strength"
+   }
+  ],
+  "upgrade": {
+   "exhaust": false
+  }
+ },
+ "decay": {
+  "name": "腐朽",
+  "rarity": "curse",
+  "cost": 0,
+  "type": "curse",
+  "target": "self",
+  "unplayable": true,
+  "end_turn_damage": 2,
+  "effects": []
+ },
+ "clumsy": {
+  "name": "笨拙",
+  "rarity": "curse",
+  "cost": 0,
+  "type": "curse",
+  "target": "self",
+  "unplayable": true,
+  "ethereal": true,
+  "effects": []
+ },
+ "injury": {
+  "name": "傷病",
+  "rarity": "curse",
+  "cost": 0,
+  "type": "curse",
+  "target": "self",
+  "unplayable": true,
+  "effects": []
+ },
+ "whirlwind": {
+  "name": "旋風斬",
+  "rarity": "uncommon",
+  "cost": -1,
+  "type": "attack",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 5,
+    "x": true
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 8,
+     "x": true
+    }
+   ]
+  }
+ },
+ "armaments": {
+  "name": "武裝",
+  "rarity": "common",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 5
+   },
+   {
+    "op": "upgrade_hand"
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 5
+    },
+    {
+     "op": "upgrade_hand",
+     "count": 9
+    }
+   ]
+  }
+ },
+ "reaper": {
+  "name": "收割",
+  "rarity": "rare",
+  "cost": 2,
+  "type": "attack",
+  "target": "all_enemies",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 4,
+    "lifesteal": true
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 5,
+     "lifesteal": true
+    }
+   ]
+  }
+ },
+ "sword_boomerang": {
+  "name": "劍迴旋鏢",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "random_enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 3,
+    "hits": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 3,
+     "hits": 4
+    }
+   ]
+  }
+ },
+ "perfected_strike": {
+  "name": "完美打擊",
+  "rarity": "common",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 6,
+    "per_strike": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 6,
+     "per_strike": 3
+    }
+   ]
+  }
+ },
+ "second_wind": {
+  "name": "喘息",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "second_wind",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "second_wind",
+     "amount": 7
+    }
+   ]
+  }
+ },
+ "dark_embrace": {
+  "name": "黑暗擁抱",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "dark_embrace",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "cost": 1
+  }
+ },
+ "juggernaut": {
+  "name": "勢不可擋",
+  "rarity": "rare",
+  "cost": 2,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "juggernaut",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "juggernaut",
+     "amount": 7
+    }
+   ]
+  }
+ },
+ "fiend_fire": {
+  "name": "惡魔之火",
+  "rarity": "rare",
+  "cost": 2,
+  "type": "attack",
+  "target": "enemy",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "fiend_fire",
+    "amount": 7
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "fiend_fire",
+     "amount": 10
+    }
+   ]
+  }
+ },
+ "double_tap": {
+  "name": "雙發",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "double_tap",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "double_tap",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "rage": {
+  "name": "狂怒",
+  "rarity": "uncommon",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "rage",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "rage",
+     "amount": 5
+    }
+   ]
+  }
+ },
+ "spot_weakness": {
+  "name": "看破弱點",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "spot_weakness",
+    "amount": 3
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "spot_weakness",
+     "amount": 4
+    }
+   ]
+  }
+ },
+ "headbutt": {
+  "name": "頭槌",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 9
+   },
+   {
+    "op": "pick",
+    "from": "discard",
+    "to": "draw_top"
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 12
+    },
+    {
+     "op": "pick",
+     "from": "discard",
+     "to": "draw_top"
+    }
+   ]
+  }
+ },
+ "warcry": {
+  "name": "戰吼",
+  "rarity": "common",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "exhaust": true,
+  "effects": [
+   {
+    "op": "draw",
+    "amount": 1
+   },
+   {
+    "op": "pick",
+    "from": "hand",
+    "to": "draw_top"
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 2
+    },
+    {
+     "op": "pick",
+     "from": "hand",
+     "to": "draw_top"
+    }
+   ]
+  }
+ },
+ "burning_pact": {
+  "name": "燃燒契約",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "pick",
+    "from": "hand",
+    "to": "exhaust",
+    "then_draw": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "pick",
+     "from": "hand",
+     "to": "exhaust",
+     "then_draw": 3
+    }
+   ]
+  }
+ },
+ "dropkick": {
+  "name": "飛踢",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "dropkick"
+   },
+   {
+    "op": "damage",
+    "amount": 5
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "dropkick"
+    },
+    {
+     "op": "damage",
+     "amount": 8
+    }
+   ]
+  }
+ },
+ "berserk": {
+  "name": "狂暴",
+  "rarity": "rare",
+  "cost": 0,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "berserk",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "berserk",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "rupture": {
+  "name": "破裂",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "rupture",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "apply",
+     "status": "rupture",
+     "amount": 2
+    }
+   ]
+  }
+ },
+ "corruption": {
+  "name": "腐化",
+  "rarity": "rare",
+  "cost": 3,
+  "type": "power",
+  "target": "self",
+  "effects": [
+   {
+    "op": "apply",
+    "status": "corruption",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "cost": 2
+  }
+ },
+ "reckless_charge": {
+  "name": "莽撞衝鋒",
+  "rarity": "common",
+  "cost": 0,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 7
+   },
+   {
+    "op": "add_card",
+    "card": "dazed"
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 10
+    },
+    {
+     "op": "add_card",
+     "card": "dazed"
+    }
+   ]
+  }
+ },
+ "thunder_roll": {
+  "name": "雷鳴滾擊",
+  "rarity": "uncommon",
+  "cost": 1,
+  "type": "attack",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 8
+   },
+   {
+    "op": "apply",
+    "status": "vulnerable",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 11
+    },
+    {
+     "op": "apply",
+     "status": "vulnerable",
+     "amount": 1
+    }
+   ]
+  }
+ },
+ "quick_slash": {
+  "name": "疾斬",
+  "rarity": "common",
+  "cost": 0,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 5
+   },
+   {
+    "op": "draw",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 8
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ]
+  }
+ },
+ "blood_pact": {
+  "name": "血之契約",
+  "rarity": "uncommon",
+  "cost": 0,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "lose_hp",
+    "amount": 3
+   },
+   {
+    "op": "draw",
+    "amount": 2
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "lose_hp",
+     "amount": 3
+    },
+    {
+     "op": "draw",
+     "amount": 3
+    }
+   ]
+  }
+ },
+ "bulwark": {
+  "name": "堡壘",
+  "rarity": "uncommon",
+  "cost": 2,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 16
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 22
+    }
+   ]
+  }
+ },
+ "execute": {
+  "name": "處決",
+  "rarity": "rare",
+  "cost": 3,
+  "type": "attack",
+  "target": "enemy",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 30
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 40
+    }
+   ]
+  },
+  "exhaust": true
+ },
+ "ravage": {
+  "name": "肆虐",
+  "rarity": "common",
+  "cost": 1,
+  "type": "attack",
+  "target": "all_enemies",
+  "effects": [
+   {
+    "op": "damage",
+    "amount": 6
+   },
+   {
+    "op": "apply",
+    "status": "weak",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "damage",
+     "amount": 8
+    },
+    {
+     "op": "apply",
+     "status": "weak",
+     "amount": 1
+    }
+   ]
+  }
+ },
+ "rally": {
+  "name": "重整旗鼓",
+  "rarity": "common",
+  "cost": 1,
+  "type": "skill",
+  "target": "self",
+  "effects": [
+   {
+    "op": "block",
+    "amount": 5
+   },
+   {
+    "op": "draw",
+    "amount": 1
+   }
+  ],
+  "upgrade": {
+   "effects": [
+    {
+     "op": "block",
+     "amount": 8
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ]
+  }
+ }
+}

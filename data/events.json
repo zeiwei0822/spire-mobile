@@ -1,0 +1,280 @@
+{
+ "altar": {
+  "title": "古老祭壇",
+  "text": "祭壇上刻滿符文，似乎在渴求鮮血。",
+  "options": [
+   {
+    "label": "獻出鮮血：失去 12 生命，獲得一件遺物",
+    "hp": -12,
+    "relic": true
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "idol": {
+  "title": "黃金神像",
+  "text": "一尊閃閃發光的神像立在石台上。",
+  "options": [
+   {
+    "label": "拿走神像：獲得 100 金幣，失去 8 生命",
+    "gold": 100,
+    "hp": -8
+   },
+   {
+    "label": "無視它"
+   }
+  ]
+ },
+ "smith": {
+  "title": "流浪鐵匠",
+  "text": "一位鐵匠願意替你的武器開鋒。",
+  "options": [
+   {
+    "label": "付 60 金幣：升級一張牌",
+    "cost_gold": 60,
+    "pick": "upgrade"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "spring": {
+  "title": "清泉",
+  "text": "清澈的泉水潺潺流動。",
+  "options": [
+   {
+    "label": "飲用：回復 30% 最大生命",
+    "heal_pct": 0.3
+   },
+   {
+    "label": "洗滌：失去 6 生命，移除一張牌",
+    "hp": -6,
+    "pick": "remove"
+   }
+  ]
+ },
+ "merchant": {
+  "title": "神秘商人",
+  "text": "披著斗篷的商人低聲兜售。",
+  "options": [
+   {
+    "label": "付 40 金幣：獲得一張隨機牌",
+    "cost_gold": 40,
+    "card": true
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "camp": {
+  "title": "廢棄營地",
+  "text": "篝火尚有餘溫。",
+  "options": [
+   {
+    "label": "休息：回復 20% 生命，最大生命 +3",
+    "heal_pct": 0.2,
+    "max_hp": 3
+   },
+   {
+    "label": "搜刮：獲得 45 金幣",
+    "gold": 45
+   }
+  ]
+ },
+ "big_fish": {
+  "title": "大魚",
+  "text": "一條大魚擱淺在岸邊，旁邊有幾樣食物。",
+  "options": [
+   {
+    "label": "香蕉：回復 33% 最大生命",
+    "heal_pct": 0.33
+   },
+   {
+    "label": "甜甜圈：最大生命 +5",
+    "max_hp": 5
+   },
+   {
+    "label": "魚肉盒：獲得一件遺物，獲得詛咒「傷病」",
+    "relic": true,
+    "curse": "injury"
+   }
+  ]
+ },
+ "cleric": {
+  "title": "牧師",
+  "text": "一位牧師向你鞠躬，提供治療與淨化。",
+  "options": [
+   {
+    "label": "付 35 金幣：回復 25% 最大生命",
+    "cost_gold": 35,
+    "heal_pct": 0.25
+   },
+   {
+    "label": "付 50 金幣：移除一張牌",
+    "cost_gold": 50,
+    "pick": "remove"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "golden_shrine": {
+  "title": "黃金聖壇",
+  "text": "金光閃閃的聖壇低語著誘惑。",
+  "options": [
+   {
+    "label": "祈禱：獲得 100 金幣",
+    "gold": 100
+   },
+   {
+    "label": "褻瀆：獲得 275 金幣，獲得詛咒「腐朽」",
+    "gold": 275,
+    "curse": "decay"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "living_wall": {
+  "title": "活牆",
+  "text": "一面牆壁張開了嘴：「你想改變什麼？」",
+  "options": [
+   {
+    "label": "遺忘：移除一張牌",
+    "pick": "remove"
+   },
+   {
+    "label": "成長：升級一張牌",
+    "pick": "upgrade"
+   }
+  ]
+ },
+ "shining_light": {
+  "title": "耀眼光芒",
+  "text": "一道溫暖的光籠罩著你。",
+  "options": [
+   {
+    "label": "進入：失去 8 生命，隨機升級 2 張牌",
+    "hp": -8,
+    "upgrade_random": 2
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "world_of_goop": {
+  "title": "黏液世界",
+  "text": "地上滿是閃亮的黏液與金幣。",
+  "options": [
+   {
+    "label": "收集：獲得 75 金幣，失去 11 生命",
+    "gold": 75,
+    "hp": -11
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "wing_statue": {
+  "title": "羽翼雕像",
+  "text": "一尊長了翅膀的雕像低頭看著你。",
+  "options": [
+   {
+    "label": "祈禱：失去 7 生命，移除一張牌",
+    "hp": -7,
+    "pick": "remove"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "mushrooms": {
+  "title": "蘑菇叢",
+  "text": "一片鮮豔的蘑菇，看起來很好吃。",
+  "options": [
+   {
+    "label": "大快朵頤：回復 25% 最大生命，獲得詛咒「傷病」",
+    "heal_pct": 0.25,
+    "curse": "injury"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "vampires": {
+  "title": "吸血鬼",
+  "text": "斗篷下的陌生人提議用血換取力量。",
+  "options": [
+   {
+    "label": "獻血：失去 10 最大生命，獲得 1 張隨機牌和 1 件隨機遺物",
+    "max_hp": -10,
+    "card": true,
+    "relic": true
+   },
+   {
+    "label": "拒絕"
+   }
+  ]
+ },
+ "forgotten_altar": {
+  "title": "遺忘的祭壇",
+  "text": "祭壇上殘留著古老的力量。",
+  "options": [
+   {
+    "label": "獻上金幣 100：升級一張隨機牌",
+    "cost_gold": 100,
+    "upgrade_random": 1
+   },
+   {
+    "label": "獻上鮮血：失去 8 生命，最大生命 +5",
+    "hp": -8,
+    "max_hp": 5
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "drug_dealer": {
+  "title": "可疑商人",
+  "text": "一個鬼鬼祟祟的商人推銷奇怪的東西。",
+  "options": [
+   {
+    "label": "試用藥劑：獲得 1 件隨機遺物，獲得詛咒「笨拙」",
+    "relic": true,
+    "curse": "clumsy"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ },
+ "lab": {
+  "title": "實驗室",
+  "text": "廢棄的實驗室裡散落著藥水。",
+  "options": [
+   {
+    "label": "搜刮：獲得 60 金幣",
+    "gold": 60
+   },
+   {
+    "label": "試喝：回復 30% 最大生命",
+    "heal_pct": 0.3,
+    "curse": "decay"
+   },
+   {
+    "label": "離開"
+   }
+  ]
+ }
+}
