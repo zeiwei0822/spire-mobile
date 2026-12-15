@@ -1,0 +1,56 @@
+# Builds an installable Android APK on every push to main and publishes it as the
+# "android-latest" GitHub release, so the phone can always download the newest build from:
+# https://github.com/<user>/<repo>/releases/download/android-latest/spire-mobile.apk
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Godot (templates + Android SDK/keystore settings)
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config
+          cp -r /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/
+          cp -r /root/.config/godot ~/.config/godot
+      - name: Import
+        run: godot --headless --import || true
+      - name: Export APK
+        run: |
+          mkdir -p build
+          godot --headless --export-debug "Android" build/spire-mobile.apk
+          ls -la build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: build/spire-mobile.apk
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Publish rolling release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete android-latest -y --cleanup-tag || true
+          gh release create android-latest spire-mobile.apk --target "${{ github.sha }}" \
+            --title "Android 最新版" --notes "每次更新自動產生。手機下載 spire-mobile.apk 安裝即可（需允許安裝未知來源的 App）。"
