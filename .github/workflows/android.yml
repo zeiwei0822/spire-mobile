@@ -27,6 +27,7 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates ~/.config
           cp -r /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/
           cp -r /root/.config/godot ~/.config/godot
+          grep -i "android\|keystore" ~/.config/godot/editor_settings-4.4.tres || true
       - name: Import
         run: godot --headless --import || true
       - name: Export APK
